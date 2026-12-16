@@ -9,6 +9,9 @@ templates.
 npx @stevenchoo/ai-scaffold init
 ```
 
+New to it? [Getting started](GETTING_STARTED.md) walks through a first setup: a prompt that writes the project description `init` asks for, the command, and the
+two commits that leave the scaffold easy to review.
+
 ```text
 ┌  ai-scaffold
 │
@@ -162,6 +165,7 @@ program is not on `PATH`.
 
 ## Documentation
 
+- [Getting started](GETTING_STARTED.md): a first setup, from the project description to a reviewed scaffold.
 - [Configuration reference](docs/configuration.md): every setting, its flag, the question that asks for it, its default, and the exit codes.
 - [How it works](docs/how-it-works.md): generated regions, the frontmatter a skill uses to take part, and guarded prose.
 - [Scaffolding with a coding agent](docs/scaffold-with-an-agent.md): a prompt that has an agent set up or update a repository with history.

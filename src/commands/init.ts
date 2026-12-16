@@ -1465,6 +1465,16 @@ export async function runInit(argv: readonly string[]): Promise<ExitCode> {
     }
   }
 
+  // A new AGENTS.md carries the first-session section; say so, or the scaffold sits half-finished.
+  if (plan.some((entry) => entry.relativePath === "AGENTS.md" && !entry.exists)) {
+    const message = "next: open your coding agent here; AGENTS.md has it commit this scaffold as written, then fill in its placeholders";
+    if (isInteractive) {
+      log.info(message);
+    } else {
+      process.stdout.write(`\n${message}\n`);
+    }
+  }
+
   if (isInteractive) {
     outro(kept > 0 ? `Updated ${summary}` : `Scaffolded ${summary}`);
   } else {
