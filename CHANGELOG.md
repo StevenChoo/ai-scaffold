@@ -3,6 +3,19 @@
 Notable changes per release. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/); while the version is 0.x, an incompatible change goes in the minor version.
 
+## 0.8.0 - 2026-12-25
+
+### Added
+
+- **templates:** a new `AGENTS.md` has a "First session: finish the scaffold" section. The first agent session commits the scaffold as written, fills its
+  placeholders, deletes the section and commits that work separately.
+- **cli:** `init` says what to do next when it writes a new `AGENTS.md`.
+- **docs:** `GETTING_STARTED.md` walks through a first setup.
+
+### Changed
+
+- **docs:** the prompt in `docs/scaffold-with-an-agent.md` makes two commits, the untouched scaffold first.
+
 ## 0.7.0 - 2026-10-14
 
 The first release from the public repository. Earlier versions were published to npm from a private one, so their history is summarized below rather than
