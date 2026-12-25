@@ -18,8 +18,25 @@ If `.ai/AGENTS.local.md` exists, read it after this file. It is the developer's 
 checkouts of related projects, and an **Additional instructions** section. Append those local instructions to this guide for that developer's sessions. They
 supplement this guide but do not override repository rules or higher-priority instructions.
 
-<!-- TODO(scaffold): Add project-specific rules here — build commands, review expectations, anything an agent must know before
-     changing code. Delete this comment once you have. -->
+## First session: finish the scaffold
+
+`ai-scaffold` wrote this guide and the `.ai/` folder, and left placeholders in both for what it could not know. The first session that reads this section
+finishes the setup before the task it was given, unless the developer says otherwise. Work in this order:
+
+1. **Commit the scaffold as it was written.** If `git status` shows the files `ai-scaffold` wrote as uncommitted, commit them unchanged, and nothing else, in
+   one commit such as `chore: add the ai-scaffold baseline`. That commit is the tool's output, so every later diff against it is the project's own work. Ask
+   the developer first when the working tree holds other changes, or when the branch is not the one they want this on.
+2. **Fill every placeholder.** `grep -rn '<placeholder>' .ai` lists them. Fill each one from facts in this repository — the README, the manifests, the CI
+   configuration, existing documentation — and never from a guess. Ask the developer what the repository cannot answer, and leave a placeholder in place
+   while its answer is still open.
+3. **Finish each completed file.** In a file with no placeholder left, delete the scaffold note at its top and change its status in the folder's `_index.md`
+   from `Draft` to `Current`.
+4. **Delete this section.** If the project has a rule an agent must know before any change, and no context file has a place for it, write it in this guide
+   where this section stood.
+5. **Commit the result separately** from the baseline, in one commit such as `docs: finish the ai-scaffold setup`. Then report what you filled in, where each
+   fact came from, and what is still open.
+
+In a directory that is not a git repository, skip both commits and do the rest.
 
 ## Optional tools and skills
 

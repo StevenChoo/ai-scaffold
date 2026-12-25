@@ -28,7 +28,7 @@ Set up or update this repository's agent tooling with ai-scaffold. Work on a new
    every session; keep it short, since each one is paid for in every session.
 3. Run `npx @stevenchoo/ai-scaffold@latest init . --config ai-scaffold.yaml --dry-run`, show me the
    plan, then run it without --dry-run. An existing install is updated, never replaced, unless I ask
-   for --fresh.
+   for --fresh. Commit what it wrote unchanged, and nothing else, as the baseline commit.
 4. Fill every <placeholder> the tool left in the AI folder; `grep -rn '<placeholder>' .ai` lists them.
    They include context/project.md, context/environment.md (deployed environments, constraints), the
    commands table and installed tool skills such as skills/rtk/SKILL.md. Fill them from facts in this
@@ -41,8 +41,9 @@ Set up or update this repository's agent tooling with ai-scaffold. Work on a new
 6. Verify: re-run the init command with --update; it must change nothing. Then delete ai-scaffold.yaml:
    it was for this setup, and a later run refuses to start beside it. `git status` must show every
    new file under the AI folder. Format the Markdown the way the writing-project-docs skill says.
-   Commit following the installed git-flow skill, then report what you chose, what you filled in and
-   what is still open.
+   Delete the "First session: finish the scaffold" section from AGENTS.md: this task did its work.
+   Commit everything since the baseline as a second commit, following the installed git-flow skill,
+   then report what you chose, what you filled in and what is still open.
 ```
 
 ## Why it is shaped this way
@@ -53,6 +54,7 @@ Set up or update this repository's agent tooling with ai-scaffold. Work on a new
   with the tool.
 - **A global gitignore is checked first.** One that excludes `.ai` or `CLAUDE.md` silently leaves new files out of git, so a second machine never receives them.
 - **Placeholders are filled from the repository or marked open.** A placeholder that reads like a fact is worse than an empty file.
+- **Two commits.** The first is the tool's output untouched, so the second, everything the agent decided, can be reviewed against it on its own.
 
 ## Choices worth knowing
 

@@ -1,6 +1,6 @@
 {
   "name": "@stevenchoo/ai-scaffold",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Scaffold a repository with agent-facing structure: an AI folder, indexed navigation, curated context, and reusable skills.",
   "keywords": [
     "ai",

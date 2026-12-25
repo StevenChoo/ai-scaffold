@@ -1065,6 +1065,21 @@ describe("indexes describe what was scaffolded", () => {
     }
   });
 
+  test("a new AGENTS.md tells the first session to commit the baseline, then finish the scaffold", async () => {
+    const target = await mkdtemp(join(tmpdir(), "ai-scaffold-test-"));
+    try {
+      await runInit([target, "-y", "--folder", ".agent"]);
+
+      const agents = await readFile(join(target, "AGENTS.md"), "utf8");
+      assert.match(agents, /## First session: finish the scaffold/);
+      assert.match(agents, /Commit the scaffold as it was written/);
+      assert.match(agents, /Commit the result separately/);
+      assert.match(agents, /grep -rn '<placeholder>' \.agent`/, "the placeholder search names the folder that was written");
+    } finally {
+      await rm(target, { recursive: true, force: true });
+    }
+  });
+
   test("AGENTS.md announces only the skills that were installed", async () => {
     const target = await mkdtemp(join(tmpdir(), "ai-scaffold-test-"));
     try {
